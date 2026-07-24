@@ -44,6 +44,19 @@ cd AMPidentifier
 pip install -r requirements.txt
 ```
 
+### CPU-only Linux servers
+
+The standard `xgboost` Linux wheel downloads NVIDIA NCCL support even when the project is run only on CPUs. For a CPU-only workstation or server, install the API-compatible CPU build instead; this avoids the large `nvidia-nccl-cu12` download while retaining the pinned XGBoost version required by the serialized models:
+
+```bash
+conda create -n AMPidentifier python=3.11 -y
+conda activate AMPidentifier
+pip install --retries 10 --timeout 180 -r requirements-cpu.txt
+pip install -e . --no-deps
+```
+
+`requirements-cpu.txt` is intended for a source checkout. The `--no-deps` flag on the last command prevents pip from replacing `xgboost-cpu` with the GPU-enabled `xgboost` dependency declared for the published package.
+
 **Core dependencies:** `scikit-learn`, `xgboost`, `lightgbm`, `modlamp`, `pandas`, `numpy`, `matplotlib`, `joblib`, `biopython`.
 
 ### Installation via pip (alternative)

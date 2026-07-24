@@ -1,0 +1,28 @@
+# CPU-only dependency set for Linux servers and local CPU environments.
+# It keeps the project versions pinned for loading the serialized models while
+# replacing the GPU-enabled xgboost wheel (which pulls nvidia-nccl-cu12) with
+# the API-compatible CPU-only distribution.
+
+# Core libraries for data science and machine learning
+numpy==2.4.0
+pandas==2.3.3
+scikit-learn==1.8.0
+joblib==1.5.3
+scipy==1.16.3
+xgboost-cpu==3.2.0
+lightgbm==4.6.0
+
+# Library for bioinformatics
+biopython
+
+# AMP-specific feature calculation
+modlAMP
+
+# Visualization
+matplotlib>=3.5.0
+seaborn>=0.12.0
+
+# Web server
+flask>=3.0.0
+gunicorn>=21.0.0
+psycopg2-binary>=2.9.0
